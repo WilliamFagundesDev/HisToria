@@ -1,0 +1,350 @@
+/* Reset e configurações base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f111a;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at top right, #1f2235, #0f111a);
+}
+
+.container {
+    background: #1a1d2d;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #2a2e45;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #00d2ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #9ba1b9;
+    font-weight: 500;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #2a2e45;
+    border-radius: 8px;
+    background: #141622;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #00d2ff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 210, 255, 0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.1s;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+p {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #9ba1b9;
+}
+
+a {
+    color: #00d2ff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #3a7bd5;
+}
+
+/* Estilos para a seleção de avatar */
+.avatar-selection {
+    display: flex;
+    flex-wrap: wrap; /* Esta é a linha mágica que resolve o problema */
+    gap: 15px; /* Diminuí um pouco o gap para encaixar melhor */
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.avatar-selection label {
+    cursor: pointer;
+    position: relative;
+}
+
+.avatar-selection input[type="radio"] {
+    display: none; /* Esconde o botão rádio padrão */
+}
+
+.avatar-selection img {
+    width: 55px; /* Diminuído de 65px */
+    height: 55px; /* Diminuído de 65px */
+    border-radius: 50%;
+    object-fit: cover;
+    background: #2a2e45;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+}
+
+.avatar-selection label:hover img {
+    opacity: 1;
+}
+
+.avatar-selection input[type="radio"]:checked + img {
+    border-color: #00d2ff;
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* ==========================================
+   SISTEMA DE ALERTAS (TOASTS)
+   ========================================== */
+#toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: #1a1d2d;
+    border: 1px solid #2a2e45;
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    animation: slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    min-width: 300px;
+    max-width: 400px;
+    font-size: 14.5px;
+    font-weight: 500;
+    /* Padrão para ERRO (Vermelho) */
+    border-left: 5px solid #ff4d4d; 
+}
+
+.toast.sucesso {
+    /* Padrão para SUCESSO (Azul do seu tema) */
+    border-left-color: #00d2ff;
+}
+
+.toast .icone {
+    font-size: 20px;
+}
+
+.toast .mensagem {
+    flex: 1;
+    line-height: 1.4;
+}
+
+/* Animações de entrada e saída */
+@keyframes slideInRight {
+    from { 
+        transform: translateX(120%); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateX(0); 
+        opacity: 1; 
+    }
+}
+
+@keyframes fadeOutRight {
+    from { 
+        transform: translateX(0); 
+        opacity: 1; 
+    }
+    to { 
+        transform: translateX(120%); 
+        opacity: 0; 
+    }
+}
+
+/* ==========================================
+   MENU LATERAL (COMPONENTE)
+   ========================================== */
+.hamburger-btn {
+    background: transparent;
+    border: none;
+    color: #00d2ff;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin: 0;
+    width: auto;
+    transition: transform 0.2s;
+}
+
+.hamburger-btn:hover {
+    transform: scale(1.1);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px; /* Escondido por padrão */
+    width: 280px;
+    height: 100vh;
+    background: #1a1d2d;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.7);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #2a2e45;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.perfil-menu {
+    padding: 40px 20px 20px;
+    text-align: center;
+    border-bottom: 1px solid #2a2e45;
+    background: linear-gradient(180deg, #141622 0%, #1a1d2d 100%);
+}
+
+.perfil-menu img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 3px solid #00d2ff;
+    object-fit: cover;
+    margin-bottom: 15px;
+    background: #2a2e45;
+}
+
+.perfil-menu h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    padding: 20px 0;
+    flex: 1; /* Ocupa o resto do espaço vazio */
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 16px 25px;
+    color: #9ba1b9;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background: #1f2235;
+    color: #00d2ff;
+    border-left-color: #00d2ff;
+}
+
+.btn-sair {
+    margin: 20px;
+    background: linear-gradient(90deg, #ff4d4d 0%, #cc0000 100%);
+}
+
+/* Fundo escuro quando o menu abre */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ajuste da estrutura principal da Home */
+#conteudo-principal {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: transparent; /* Remove os fundos centralizados da tela de login */
+}
+
+header.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+header.top-bar h2 {
+    margin: 0;
+    color: #fff;
+}

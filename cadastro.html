@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Jogo</title>
+    <link rel="stylesheet" href="estilopadrao.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Criar Conta</h2>
+        <form id="cadastroForm">
+            <div class="input-group">
+                <label for="nome">Nome do Jogador</label>
+                <input type="text" id="nome" placeholder="Como quer ser chamado?" required>
+            </div>
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <div class="input-group">
+                <label for="confirmaSenha">Confirmar Senha</label>
+                <input type="password" id="confirmaSenha" placeholder="Repita sua senha" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Escolha seu Avatar</label>
+                <div class="avatar-selection" id="avatar-container">
+                    <p style="font-size: 12px; color: #9ba1b9;">Carregando avatares...</p>
+                </div>
+            </div>
+
+            <button type="submit" id="btn-cadastrar">Registrar e Jogar</button>
+            <p>Já possui uma conta? <a href="index.html">Faça Login</a></p>
+        </form>
+    </div>
+
+    <script type="module" src="crud.js"></script>
+</body>
+</html>

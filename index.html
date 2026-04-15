@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login do Jogo</title>
+    <link rel="stylesheet" href="estilopadrao.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Entrar</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Sua senha" required>
+            </div>
+            <button type="submit" id="btn-login">Acessar</button>
+            <p>Ainda não é um jogador? <a href="cadastro.html">Cadastre-se</a></p>
+        </form>
+    </div>
+
+    <script type="module" src="crud.js"></script>
+</body>
+</html>
