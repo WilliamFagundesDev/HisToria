@@ -58,8 +58,9 @@ document.getElementById('form-add-amigo').addEventListener('submit', async (e) =
         return mostrarAlerta("Você não pode adicionar a si mesmo!", "erro");
     }
 
+    // Aciona o Loading no Botão
     btnEnviar.disabled = true;
-    btnEnviar.innerText = "...";
+    btnEnviar.innerHTML = '<div class="loader loader-btn"></div>';
 
     try {
         // Correção: Busca todos os utilizadores e filtra localmente para evitar o erro de .indexOn do Firebase
@@ -114,6 +115,7 @@ document.getElementById('form-add-amigo').addEventListener('submit', async (e) =
         mostrarAlerta("Erro ao buscar jogador.", "erro");
     }
 
+    // Retira o Loading do Botão
     btnEnviar.disabled = false;
     btnEnviar.innerText = "Enviar";
 });

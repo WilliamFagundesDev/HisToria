@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnArena) {
         btnArena.addEventListener('click', () => {
             // No futuro, mude para: window.location.href = 'arena.html';
-            mostrarAlerta("A Arena Multiplayer ainda está em construção!", "sucesso");
+            window.location.href = 'suashistorias.html';
         });
     }
 

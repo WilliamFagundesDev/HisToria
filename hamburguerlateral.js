@@ -6,6 +6,7 @@ import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase
 import { calcularXPProximoNivel, iniciarSistemaDeLevel } from './level.js';
 
 // Template HTML do Menu Lateral
+// ATUALIZAÇÃO: Inseri o mini-loader no lugar do texto cru "Carregando..."
 const htmlDoMenu = `
     <div id="overlay-menu" class="overlay"></div>
     <aside id="sidebar-menu" class="sidebar">
@@ -14,7 +15,7 @@ const htmlDoMenu = `
             <div class="avatar-container">
                 <img id="foto-usuario-menu" src="Avatar/Avatar1.png" alt="Perfil">
             </div>
-            <h3 id="nome-usuario-menu">Carregando...</h3>
+            <h3 id="nome-usuario-menu"><div class="loader loader-btn"></div></h3>
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;">
                 <div class="status-badge"><span class="dot"></span> Online</div>
                 <div class="status-badge" style="color: #00d2ff; border-color: rgba(0, 210, 255, 0.2); background: rgba(0, 210, 255, 0.1);" id="level-badge">Lvl --</div>
@@ -30,7 +31,7 @@ const htmlDoMenu = `
         <nav class="sidebar-nav">
             <a href="home.html"><span class="icon">🏠</span> Início</a>
             <a href="novahistoria.html"><span class="icon">➕</span> Nova HisTória</a>
-            <a href="#"><span class="icon">🧙</span> Suas HisTórias</a>
+            <a href="suashistorias.html"><span class="icon">🧙</span> Suas HisTórias</a>
             <a href="amigos.html"><span class="icon">👥</span> Amigos</a>
             <a href="ranking.html"><span class="icon">🏆</span> Ranking Global</a>
             <a href="#"><span class="icon">⚙️</span> Configurações</a>

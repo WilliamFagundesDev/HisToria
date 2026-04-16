@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suas HisTórias - Jogo</title>
+    <link rel="stylesheet" href="estilopadrao.css">
+</head>
+<body class="dashboard-body">
+    
+    <!-- Menu Lateral -->
+    <div id="menu-container"></div>
+
+    <!-- Barra de navegação fixada no topo -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <button id="btn-menu" class="hamburger-btn">☰</button>
+            <h2>SUAS HISTÓRIAS</h2>
+        </div>
+        <div class="top-bar-right">
+            <img id="avatar-mini" src="Avatar/Avatar1.png" alt="Perfil" class="mini-avatar">
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo-principal">
+        <div class="dashboard-container">
+            <section class="boas-vindas" style="margin-bottom: 20px;">
+                <h1>Suas Aventuras em Andamento</h1>
+                <p>Aqui estão os livros que você está ajudando a escrever.</p>
+            </section>
+
+            <div id="lista-historias" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                    <span class="loader-text">Buscando suas histórias...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="hamburguerlateral.js"></script>
+    <script type="module" src="suashistorias.js"></script>
+</body>
+</html>

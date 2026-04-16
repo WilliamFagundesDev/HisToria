@@ -165,10 +165,16 @@ window.moverJogador = (index, direcao) => {
 
 // 4. SALVAR A HISTÓRIA NO FIREBASE
 document.getElementById('btn-criar-historia').addEventListener('click', async () => {
+    // Nova Captura do Nome da História
+    const nomeHistoria = document.getElementById('nome-historia').value.trim();
     const rodadas = parseInt(document.getElementById('rodadas').value);
     const dificuldade = document.getElementById('dificuldade').value;
 
     // Validações
+    if (!nomeHistoria) {
+        return mostrarAlerta("Por favor, dê um nome para a sua HisTória!", "erro");
+    }
+
     if (isNaN(rodadas) || rodadas < 2 || rodadas > 10) {
         return mostrarAlerta("O número de rodadas deve ser entre 2 e 10.", "erro");
     }
@@ -179,7 +185,9 @@ document.getElementById('btn-criar-historia').addEventListener('click', async ()
 
     const btnCriar = document.getElementById('btn-criar-historia');
     btnCriar.disabled = true;
-    btnCriar.innerHTML = "Criando...";
+    
+    // Adiciona a animação de loading diretamente no botão
+    btnCriar.innerHTML = '<div class="loader loader-btn"></div> Criando...';
 
     try {
         // Extrai apenas os UIDs para a base de dados
@@ -189,8 +197,9 @@ document.getElementById('btn-criar-historia').addEventListener('click', async ()
             
         const uidsSequencia = sequenciaJogadores.map(j => j.uid);
 
-        // Monta o Objeto conforme a estrutura solicitada
+        // Monta o Objeto com o Nome da História Adicionado
         const novaHistoriaPayload = {
+            NomeHistoria: nomeHistoria, // <-- Nome salvo no Firebase
             Criador: currentUserUid,
             Amigos: uidsAmigos,
             Historia: "",
@@ -214,7 +223,7 @@ document.getElementById('btn-criar-historia').addEventListener('click', async ()
             btnCriar.disabled = false;
             btnCriar.innerHTML = "✨ Criar HisTória e Começar!";
             // Por enquanto recarregamos para limpar
-            window.location.reload(); 
+            window.location.href = 'home.html';
         }, 2500);
 
     } catch (error) {

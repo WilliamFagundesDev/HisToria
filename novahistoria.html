@@ -186,6 +186,9 @@
             margin-top: 10px;
             position: relative;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .btn-criar-cta::after {
@@ -216,6 +219,12 @@
             transform: translateY(1px);
             box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
         }
+        
+        .btn-criar-cta:disabled {
+            opacity: 0.7;
+            transform: none;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body class="dashboard-body">
@@ -243,6 +252,13 @@
                 
                 <div class="panel">
                     <h3>⚙️ Configurações da Partida</h3>
+                    
+                    <!-- Novo campo de Nome da História -->
+                    <div class="input-group">
+                        <label for="nome-historia">Nome da HisTória</label>
+                        <input type="text" id="nome-historia" class="input-moderno" placeholder="Ex: A Grande Aventura" required>
+                    </div>
+
                     <div class="input-group">
                         <label for="rodadas">Número de Rodadas (2 a 10)</label>
                         <input type="number" id="rodadas" class="input-moderno" min="2" max="10" value="5">
@@ -263,7 +279,11 @@
                         Toque nos cards para convidar para a partida.
                     </p>
                     <div id="lista-amigos-selecao" class="lista-jogadores" style="max-height: 250px;">
-                        <p class="empty-msg">Carregando seus amigos...</p>
+                        <!-- Loader Adicionado Anteriormente -->
+                        <div class="loader-container">
+                            <div class="loader"></div>
+                            <span class="loader-text">Carregando seus amigos...</span>
+                        </div>
                     </div>
                 </div>
 

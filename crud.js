@@ -68,14 +68,20 @@ function carregarAvataresAutomaticamente() {
     const container = document.getElementById('avatar-container');
     if (!container) return;
 
-    container.innerHTML = '';
     let index = 1;
+    let primeiroAvatarCarregado = false; // Flag para limpar o loader
 
     function tentarCarregarImagem() {
         const imgUrl = `Avatar/Avatar${index}.png`;
         const img = new Image();
 
         img.onload = function () {
+            // Assim que a primeira imagem carregar com sucesso, limpa o Loader!
+            if (!primeiroAvatarCarregado) {
+                container.innerHTML = '';
+                primeiroAvatarCarregado = true;
+            }
+
             const label = document.createElement('label');
             const isChecked = index === 1 ? 'checked' : '';
 
@@ -90,7 +96,7 @@ function carregarAvataresAutomaticamente() {
         };
 
         img.onerror = function () {
-            if (index === 1) {
+            if (index === 1 && !primeiroAvatarCarregado) {
                 container.innerHTML = '<p style="color: #ff4d4d; font-size: 12px;">Nenhum avatar encontrado na pasta "Avatar".</p>';
             }
         };
@@ -116,7 +122,8 @@ if (loginForm) {
         const senha = document.getElementById('senha').value;
         const btnLogin = document.getElementById('btn-login');
 
-        btnLogin.innerText = "Entrando...";
+        // Ativa o Loading no Botão
+        btnLogin.innerHTML = '<div class="loader loader-btn"></div> Entrando...';
         btnLogin.disabled = true;
 
         signInWithEmailAndPassword(auth, email, senha)
@@ -129,7 +136,7 @@ if (loginForm) {
             })
             .catch((error) => {
                 mostrarAlerta(traduzirErroFirebase(error.code), "erro");
-                btnLogin.innerText = "Acessar";
+                btnLogin.innerText = "Acessar"; // Retira o Loading
                 btnLogin.disabled = false;
             });
     });
@@ -164,7 +171,8 @@ if (cadastroForm) {
             return;
         }
 
-        btnCadastrar.innerText = "Registrando...";
+        // Ativa o Loading no Botão
+        btnCadastrar.innerHTML = '<div class="loader loader-btn"></div> Registrando...';
         btnCadastrar.disabled = true;
 
         createUserWithEmailAndPassword(auth, email, senha)
@@ -188,13 +196,13 @@ if (cadastroForm) {
 
                 }).catch((error) => {
                     mostrarAlerta("Sua conta foi criada, mas ocorreu um erro ao salvar o perfil.", "erro");
-                    btnCadastrar.innerText = "Registrar e Jogar";
+                    btnCadastrar.innerText = "Registrar e Jogar"; // Retira o Loading
                     btnCadastrar.disabled = false;
                 });
             })
             .catch((error) => {
                 mostrarAlerta(traduzirErroFirebase(error.code), "erro");
-                btnCadastrar.innerText = "Registrar e Jogar";
+                btnCadastrar.innerText = "Registrar e Jogar"; // Retira o Loading
                 btnCadastrar.disabled = false;
             });
     });
