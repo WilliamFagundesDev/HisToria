@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnCampanha) {
         btnCampanha.addEventListener('click', () => {
             // No futuro, mude para: window.location.href = 'campanha.html';
-            mostrarAlerta("O Modo Campanha será liberado na próxima atualização!", "sucesso");
+            window.location.href = 'novahistoria.html';
         });
     }
 

@@ -29,7 +29,7 @@ const htmlDoMenu = `
         </div>
         <nav class="sidebar-nav">
             <a href="home.html"><span class="icon">🏠</span> Início</a>
-            <a href="#"><span class="icon">➕</span> Nova HisTória</a>
+            <a href="novahistoria.html"><span class="icon">➕</span> Nova HisTória</a>
             <a href="#"><span class="icon">🧙</span> Suas HisTórias</a>
             <a href="amigos.html"><span class="icon">👥</span> Amigos</a>
             <a href="ranking.html"><span class="icon">🏆</span> Ranking Global</a>
