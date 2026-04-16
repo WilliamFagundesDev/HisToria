@@ -175,7 +175,9 @@ if (cadastroForm) {
                     nome: nome,
                     email: email,
                     fotoPerfil: avatarSelecionado,
-                    dataCadastro: new Date().toISOString()
+                    dataCadastro: new Date().toISOString(),
+                    level: 1,
+                    xp: 0
                 }).then(() => {
                     mostrarAlerta("Conta criada com sucesso! Bem-vindo(a)!", "sucesso");
 

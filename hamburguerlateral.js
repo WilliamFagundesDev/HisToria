@@ -1,84 +1,134 @@
-// Importando o Firebase
+// Importando o Firebase e o sistema de Level
 import { auth, db } from './firebase.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { ref, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+// Agora importamos a inicialização do cérebro do Level
+import { calcularXPProximoNivel, iniciarSistemaDeLevel } from './level.js';
 
 // Template HTML do Menu Lateral
 const htmlDoMenu = `
     <div id="overlay-menu" class="overlay"></div>
     <aside id="sidebar-menu" class="sidebar">
+        <button id="btn-fechar-menu" class="close-sidebar">✖</button>
         <div class="perfil-menu">
-            <img id="foto-usuario-menu" src="Avatar/Avatar1.png" alt="Perfil">
+            <div class="avatar-container">
+                <img id="foto-usuario-menu" src="Avatar/Avatar1.png" alt="Perfil">
+            </div>
             <h3 id="nome-usuario-menu">Carregando...</h3>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px;">
+                <div class="status-badge"><span class="dot"></span> Online</div>
+                <div class="status-badge" style="color: #00d2ff; border-color: rgba(0, 210, 255, 0.2); background: rgba(0, 210, 255, 0.1);" id="level-badge">Lvl --</div>
+            </div>
+            
+            <!-- Barra de Progresso de XP -->
+            <div class="xp-container" style="width: 85%; margin: 0 auto; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden; position: relative; height: 18px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);">
+                <div id="xp-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00d2ff, #3a7bd5); transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);"></div>
+                <span id="xp-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 11px; color: #fff; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); white-space: nowrap; pointer-events: none;">0 / 100 XP</span>
+            </div>
+
         </div>
         <nav class="sidebar-nav">
-            <a href="home.html">🏠 Início</a>
-            <a href="#">⚔️ Personagens</a>
-            <a href="#">🏆 Ranking Global</a>
-            <a href="#">⚙️ Configurações</a>
+            <a href="home.html"><span class="icon">🏠</span> Início</a>
+            <a href="#"><span class="icon">➕</span> Nova HisTória</a>
+            <a href="#"><span class="icon">🧙</span> Suas HisTórias</a>
+            <a href="amigos.html"><span class="icon">👥</span> Amigos</a>
+            <a href="ranking.html"><span class="icon">🏆</span> Ranking Global</a>
+            <a href="#"><span class="icon">⚙️</span> Configurações</a>
         </nav>
-        <button id="btn-sair-menu" class="btn-sair">Sair do Jogo</button>
+        <div class="sidebar-footer">
+            <button id="btn-sair-menu" class="btn-sair">
+                <span class="icon">🚪</span> Sair do Jogo
+            </button>
+        </div>
     </aside>
 `;
 
 function inicializarMenu() {
-    // 1. Injeta o HTML dentro da div #menu-container na página atual
     const container = document.getElementById('menu-container');
     if (container) {
         container.innerHTML = htmlDoMenu;
     } else {
         console.warn("Aviso: Contêiner '#menu-container' não encontrado nesta página.");
-        return; // Sai da função se a página não tiver menu
+        return;
     }
 
-    // 2. Mapear os elementos recém-criados
     const sidebar = document.getElementById('sidebar-menu');
     const overlay = document.getElementById('overlay-menu');
-    const btnMenu = document.getElementById('btn-menu'); // Este botão fica na Home
+    const btnMenu = document.getElementById('btn-menu'); 
+    const btnFechar = document.getElementById('btn-fechar-menu');
     const btnSair = document.getElementById('btn-sair-menu');
+    
     const nomeUsuarioEl = document.getElementById('nome-usuario-menu');
     const fotoUsuarioEl = document.getElementById('foto-usuario-menu');
+    const xpBarFillEl = document.getElementById('xp-bar-fill');
+    const xpTextEl = document.getElementById('xp-text');
+    
+    const boasVindasEl = document.getElementById('texto-boas-vindas');
+    const avatarMiniEl = document.getElementById('avatar-mini');
 
-    // 3. Lógica de Abrir e Fechar o Menu
-    if (btnMenu) {
-        btnMenu.addEventListener('click', () => {
-            sidebar.classList.add('open');
-            overlay.classList.add('active');
-        });
-    }
+    const abrirMenu = () => {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+    };
 
-    if (overlay) {
-        overlay.addEventListener('click', () => {
-            sidebar.classList.remove('open');
-            overlay.classList.remove('active');
-        });
-    }
+    const fecharMenu = () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+    };
 
-    // 4. Verificar se o usuário está logado e buscar os dados dele
+    if (btnMenu) btnMenu.addEventListener('click', abrirMenu);
+    if (btnFechar) btnFechar.addEventListener('click', fecharMenu);
+    if (overlay) overlay.addEventListener('click', fecharMenu);
+
     onAuthStateChanged(auth, (user) => {
         if (user) {
-            // Se logado, busca o Nome e a Foto no banco de dados usando o UID
+            // Delega a inteligência do processamento de níveis totalmente para o level.js
+            iniciarSistemaDeLevel(user.uid);
+
+            // O menu passa a ser 100% focado em mostrar a Interface (UI), como deve ser
             const userRef = ref(db, 'usuarios/' + user.uid);
             
-            get(userRef).then((snapshot) => {
+            onValue(userRef, (snapshot) => {
                 if (snapshot.exists()) {
                     const dados = snapshot.val();
+                    const nivelAtual = dados.level || 1;
+                    const xpAtual = dados.xp || 0;
+                    const xpNecessario = calcularXPProximoNivel(nivelAtual);
+                    
+                    // Atualiza Dados na Interface
                     nomeUsuarioEl.innerText = `Olá, ${dados.nome}!`;
                     fotoUsuarioEl.src = dados.fotoPerfil; 
+                    
+                    const levelBadgeEl = document.getElementById('level-badge');
+                    if (levelBadgeEl) {
+                        levelBadgeEl.innerText = `Lvl ${nivelAtual}`;
+                    }
+
+                    if (xpBarFillEl && xpTextEl) {
+                        const porcentagemXP = Math.min((xpAtual / xpNecessario) * 100, 100);
+                        
+                        setTimeout(() => {
+                            xpBarFillEl.style.width = `${porcentagemXP}%`;
+                        }, 50);
+                        
+                        xpTextEl.innerText = `${xpAtual} / ${xpNecessario} XP`;
+                    }
+                    
+                    if (boasVindasEl) boasVindasEl.innerText = `Bem-vindo(a), ${dados.nome}!`;
+                    if (avatarMiniEl) avatarMiniEl.src = dados.fotoPerfil;
+
                 } else {
                     nomeUsuarioEl.innerText = "Olá, Jogador!";
                 }
-            }).catch((error) => {
-                console.error("Erro ao buscar dados do perfil:", error);
+            }, (error) => {
+                console.error("Erro ao escutar dados do perfil:", error);
                 nomeUsuarioEl.innerText = "Olá!";
             });
         } else {
-            // Se não estiver logado, bloqueia a página e manda pro login!
             window.location.href = "index.html";
         }
     });
 
-    // 5. Lógica de Sair (Logout)
     if (btnSair) {
         btnSair.addEventListener('click', () => {
             signOut(auth).then(() => {
@@ -90,5 +140,4 @@ function inicializarMenu() {
     }
 }
 
-// Executa o script assim que a página terminar de carregar
 document.addEventListener('DOMContentLoaded', inicializarMenu);

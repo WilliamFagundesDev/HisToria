@@ -6,23 +6,58 @@
     <title>Home - Jogo</title>
     <link rel="stylesheet" href="estilopadrao.css">
 </head>
-<body>
+<body class="dashboard-body">
+    
+    <!-- O menu lateral será injetado aqui -->
     <div id="menu-container"></div>
 
-    <main id="conteudo-principal">
-        <header class="top-bar">
+    <!-- Barra de navegação fixada no topo -->
+    <header class="top-bar">
+        <div class="top-bar-left">
             <button id="btn-menu" class="hamburger-btn">☰</button>
-            <h2>Lobby do Jogo</h2>
-        </header>
+            <h2>HISTÓRIA</h2>
+        </div>
+        <div class="top-bar-right">
+            <img id="avatar-mini" src="Avatar/Avatar1.png" alt="Perfil" class="mini-avatar">
+        </div>
+    </header>
 
-        <section class="conteudo">
-            <h1>Seja bem-vindo(a) ao campo de batalha!</h1>
-            <p style="color: #9ba1b9; margin-top: 10px;">
-                Abra o menu lateral para ver seu perfil ou alterar configurações.
-            </p>
-        </section>
+    <!-- Conteúdo central da Home -->
+    <main id="conteudo-principal">
+        <div class="dashboard-container">
+            <section class="boas-vindas">
+                <h1 id="texto-boas-vindas">Bem-vindo(a) ao campo de batalha!</h1>
+                <p>Escolhe o teu próximo destino e prepara-te para a aventura épica.</p>
+            </section>
+
+            <!-- Cartões de Seleção de Modo de Jogo -->
+            <section class="game-modes">
+                <div class="card">
+                    <div class="icon">➕</div>
+                    <h3>Nova HisTória</h3>
+                    <p>Crie agora uma nova HisTória.</p>
+                    <button id="btn-campanha">Jogar Agora</button>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">🧙</div>
+                    <h3>Suas HisTórias</h3>
+                    <p>Continue suas HisTórias incríveis.</p>
+                    <button id="btn-arena" class="btn-secondary">Veja agora</button>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">🏆</div>
+                    <h3>Ranking Global</h3>
+                    <p>Descobre quem são os maiores heróis do servidor.</p>
+                    <button id="btn-ranking" class="btn-secondary">Ver Ranking</button>
+                </div>
+            </section>
+        </div>
     </main>
 
     <script type="module" src="hamburguerlateral.js"></script>
+    <!-- Adicionámos o script exclusivo da Home para controlar os botões -->
+    <script type="module" src="home.js"></script>
 </body>
 </html>

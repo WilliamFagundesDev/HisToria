@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Global - Jogo</title>
+    <link rel="stylesheet" href="estilopadrao.css">
+</head>
+<body class="dashboard-body">
+    
+    <!-- Menu Lateral -->
+    <div id="menu-container"></div>
+
+    <!-- Barra de navegação fixada no topo -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <button id="btn-menu" class="hamburger-btn">☰</button>
+            <h2>RANKING GLOBAL</h2>
+        </div>
+        <div class="top-bar-right">
+            <img id="avatar-mini" src="Avatar/Avatar1.png" alt="Perfil" class="mini-avatar">
+        </div>
+    </header>
+
+    <!-- Conteúdo central de Ranking -->
+    <main id="conteudo-principal">
+        <div class="ranking-dashboard">
+            
+            <!-- Secção do Pódio (Top 3) -->
+            <div class="podio-section">
+                <h3 class="ranking-title">🏆 Salão dos Heróis 🏆</h3>
+                <div id="podio-container" class="podio-container">
+                    <p class="empty-msg">A carregar os maiores heróis...</p>
+                </div>
+            </div>
+
+            <!-- Secção da Lista (4º em diante) -->
+            <div class="lista-ranking-section">
+                <h3 class="ranking-title" style="margin-top: 20px;">Top Jogadores</h3>
+                <div id="lista-ranking" class="lista-jogadores ranking-list">
+                    <!-- Jogadores injetados aqui via JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="hamburguerlateral.js"></script>
+    <script type="module" src="ranking.js"></script>
+</body>
+</html>

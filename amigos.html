@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigos - Jogo</title>
+    <link rel="stylesheet" href="estilopadrao.css">
+</head>
+<body class="dashboard-body">
+    
+    <!-- Menu Lateral -->
+    <div id="menu-container"></div>
+
+    <!-- Barra de navegação fixada no topo -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <button id="btn-menu" class="hamburger-btn">☰</button>
+            <h2>LISTA DE AMIGOS</h2>
+        </div>
+        <div class="top-bar-right">
+            <img id="avatar-mini" src="Avatar/Avatar1.png" alt="Perfil" class="mini-avatar">
+        </div>
+    </header>
+
+    <!-- Conteúdo central de Amigos -->
+    <main id="conteudo-principal">
+        <div class="friends-dashboard">
+            
+            <!-- Painel Esquerdo: Solicitações e Adicionar -->
+            <div class="panel-column">
+                <div class="panel">
+                    <h3>Adicionar Amigo</h3>
+                    <form id="form-add-amigo" class="search-friend-box">
+                        <input type="email" id="email-amigo" placeholder="E-mail do jogador" required class="input-moderno">
+                        <button type="submit" id="btn-enviar-solicitacao">Enviar</button>
+                    </form>
+                </div>
+
+                <div class="panel" style="margin-top: 30px;">
+                    <h3>Solicitações Pendentes <span id="badge-solicitacoes" class="badge">0</span></h3>
+                    <div id="lista-solicitacoes" class="lista-jogadores">
+                        <p class="empty-msg">Carregando solicitações...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel Direito: Meus Amigos -->
+            <div class="panel-column">
+                <div class="panel friends-panel">
+                    <h3>Meus Amigos <span id="badge-amigos" class="badge">0</span></h3>
+                    <div id="lista-amigos" class="lista-jogadores">
+                        <p class="empty-msg">Carregando amigos...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="hamburguerlateral.js"></script>
+    <script type="module" src="amigos.js"></script>
+</body>
+</html>
